@@ -22,6 +22,7 @@ import tlc2.tool.fp.FPSetFactory;
 
 import util.SimpleFilenameToStream;
 import util.ToolIO;
+import util.UniqueString;
 
 public final class TLCRunner {
 
@@ -136,6 +137,7 @@ public final class TLCRunner {
 		ToolIO.reset();
 		ToolIO.setMode(ToolIO.SYSTEM);
 		ToolIO.setUserDir(path.getPath());
+		resetUniqueStringLocations();
 
 		String[] args = buildTlcArgs(machineName).toArray(new String[0]);
 		TLC tlc = new TLC();
@@ -157,6 +159,22 @@ public final class TLCRunner {
 		MP.TLCOutputStream.resetOutputStream();
 		MP.println("--------------------------------");
 		StopWatch.stop(StopWatch.Watches.MODEL_CHECKING_TIME);
+	}
+
+	/**
+	 * TLC stores the index of each state variable / definition directly in the interned {@link UniqueString} objects
+	 * ({@link UniqueString#setLoc(int)}), but the intern table is static and survives between TLC runs in the same JVM.
+	 * A new run starts with a fresh {@code Defns} table and assigns new indices from {@code #vars} upwards,
+	 * while symbols from previous runs still carry their old indices. Two different symbols can then share a slot,
+	 * e.g. a B builtin operator ends up resolving to the Java override of {@code Strings.STRING}.
+	 * Calling {@link UniqueString#initialize()} is not an option, because many classes hold static UniqueStrings
+	 * (e.g. {@code ASTConstants}, {@code BuiltInOPs} is indexed by token), so we only reset the locations.
+	 */
+	private static void resetUniqueStringLocations() {
+		for (UniqueString us : UniqueString.internTbl.toMap().values()) {
+			us.setLoc(-1);
+		}
+		UniqueString.setVariableCount(0);
 	}
 
 	private static void closeThreads() {
