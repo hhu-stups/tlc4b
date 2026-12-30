@@ -94,4 +94,23 @@ public class DfidTest {
 			assertThrows(depth, TLC4BIOException.class, () -> run("Counter.mch", TLC4BOption.DFID.cliArg(), depth));
 		}
 	}
+
+	@Test
+	public void testSameStatisticsAsBreadthFirstSearch() throws Exception {
+		for (String machine : new String[] { "Branching.mch", "MultipleInit.mch", "Counter.mch" }) {
+			TLCResults bfs = run(machine, TLC4BOption.NODEAD.cliArg());
+			TLCResults dfid = run(machine, TLC4BOption.NODEAD.cliArg(), TLC4BOption.DFID.cliArg(), "100");
+			assertEquals(machine, TLCResult.NoError, bfs.getTLCResult());
+			assertEquals(machine, TLCResult.NoError, dfid.getTLCResult());
+			assertEquals(machine, bfs.getNumberOfDistinctStates(), dfid.getNumberOfDistinctStates());
+			assertEquals(machine, bfs.getNumberOfTransitions(), dfid.getNumberOfTransitions());
+		}
+	}
+
+	@Test
+	public void testStatisticsAtDepthLimit() throws Exception {
+		TLCResults results = runDfid("Counter.mch", 5);
+		assertEquals(5, results.getNumberOfDistinctStates());
+		assertEquals(5, results.getNumberOfTransitions());
+	}
 }

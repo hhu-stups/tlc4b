@@ -46,6 +46,8 @@ public class TLCResults {
 	private int numberOfDistinctStates;
 	private int numberOfTransitions;
 	private boolean dfidStatistics;
+	private int dfidInitialTransitions;
+	private int dfidTransitionsBeforeLastLevel;
 
 	private final TLCOutputInfo tlcOutputInfo;
 
@@ -254,9 +256,24 @@ public class TLCResults {
 				endTime = m.getDate();
 				break;
 
+			case EC.TLC_PROGRESS_START_STATS_DFID: // parameters: level, generated states, distinct states
+				dfidTransitionsBeforeLastLevel = Integer.parseInt(m.getParameters()[1]);
+				if (m.getParameters()[0].equals("2")) {
+					// level 2 is the first one, only the initial states have been generated before
+					dfidInitialTransitions = dfidTransitionsBeforeLastLevel;
+				}
+				break;
+
 			case EC.TLC_STATS_DFID:
 				dfidStatistics = true;
-				// fall through
+				// TLC accumulates the generated states of all levels, although each level explores the state space
+				// from the beginning. Only count the last level (and the initial states), which visits each state
+				// once. Thus, the number is the same as for breadth-first search if all states were visited.
+				numberOfTransitions = Integer.parseInt(m.getParameters()[0])
+					- dfidTransitionsBeforeLastLevel + dfidInitialTransitions;
+				numberOfDistinctStates = Integer.parseInt(m.getParameters()[1]);
+				break;
+
 			case EC.TLC_STATS:
 				numberOfTransitions = Integer.parseInt(m.getParameters()[0]);
 				numberOfDistinctStates = Integer.parseInt(m.getParameters()[1]);
