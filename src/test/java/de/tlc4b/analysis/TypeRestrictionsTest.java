@@ -331,4 +331,14 @@ public class TypeRestrictionsTest {
 			+ "====";
 		TestUtil.compare(expected, machine);
 	}
+
+	@Test
+	public void testSeveralRestrictionsWithSetComprehension() throws Exception {
+		String machine = "MACHINE test\n"
+				+ "PROPERTIES #x.(x : 1..3 & x : {y| y : 2..5})\n" + "END";
+		String expected = "---- MODULE test----\n" + "EXTENDS Naturals\n"
+				+ "ASSUME \\E x \\in ((1 .. 3) \\cap {y \\in (2 .. 5): TRUE}): TRUE\n"
+				+ "======";
+		TestUtil.compare(expected, machine);
+	}
 }

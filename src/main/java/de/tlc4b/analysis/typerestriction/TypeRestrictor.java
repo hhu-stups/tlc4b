@@ -244,6 +244,7 @@ public class TypeRestrictor extends DepthFirstAdapter {
 			Node r_left = machineContext.getReferenceNode(left);
 			PExpression right = ((AMemberPredicate) n).getRight();
 			if (list.contains(r_left) && isAConstantExpression(right, list, ignoreList)) {
+				right.apply(this);
 				if (machineContext.getVariables().containsValue(r_left)) {
 					r_left = variablesHashTable.get(r_left);
 				}
@@ -259,6 +260,7 @@ public class TypeRestrictor extends DepthFirstAdapter {
 			PExpression right = ((ANotMemberPredicate) n).getRight();
 			if (list.contains(r_left)
 					&& isAConstantExpression(right, list, ignoreList)) {
+				right.apply(this);
 				if (machineContext.getVariables().containsValue(r_left)) {
 					r_left = variablesHashTable.get(r_left);
 				}
