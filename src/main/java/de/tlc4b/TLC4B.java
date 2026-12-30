@@ -346,6 +346,9 @@ public class TLC4B {
 				}
 				TLC4BGlobals.setDfidInitialDepth(Integer.parseInt(dfid_initial_depth));
 			}
+			if (TLC4BGlobals.getDfidInitialDepth() >= 0 && TLC4BGlobals.getWorkers() > 1) {
+				throw new TLC4BIOException("Error: Option '-dfid' does not support multiple workers, use '-workers 1'.");
+			}
 			if (line.hasOption(TLC4BOption.CONSTANTSSETUP.arg())) {
 				TLC4BGlobals.setProBconstantsSetup(true);
 				constantsSetup = line.getOptionValue(TLC4BOption.CONSTANTSSETUP.arg());

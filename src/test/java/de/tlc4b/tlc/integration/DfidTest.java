@@ -6,6 +6,7 @@ import java.util.List;
 
 import de.tlc4b.TLC4B;
 import de.tlc4b.TLC4BOption;
+import de.tlc4b.exceptions.TLC4BIOException;
 import de.tlc4b.tlc.TLCResults;
 import de.tlc4b.tlc.TLCResults.TLCResult;
 
@@ -14,6 +15,7 @@ import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 
 public class DfidTest {
 	private static final String DIR = "./src/test/resources/dfid/";
@@ -60,5 +62,13 @@ public class DfidTest {
 	@Test
 	public void testErrorWithinDepthLimit() throws Exception {
 		assertEquals(TLCResult.Deadlock, runDfid("Counter.mch", 20).getTLCResult());
+	}
+
+	@Test
+	public void testMultipleWorkersAreRejected() throws Exception {
+		assertThrows(TLC4BIOException.class, () -> run("Counter.mch",
+			TLC4BOption.DFID.cliArg(), "20", TLC4BOption.WORKERS.cliArg(), "2"));
+		assertEquals(TLCResult.Deadlock, run("Counter.mch",
+			TLC4BOption.DFID.cliArg(), "20", TLC4BOption.WORKERS.cliArg(), "1").getTLCResult());
 	}
 }
