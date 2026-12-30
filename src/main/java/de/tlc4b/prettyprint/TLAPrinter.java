@@ -1041,6 +1041,7 @@ public class TLAPrinter extends DepthFirstAdapter {
 		if (node.getElse() != null) {
 			moduleStringAppend(" \\/ (");
 			moduleStringAppend("~(");
+			node.getCondition().apply(this);
 			for (PSubstitution e : copy) {
 				ASelectWhenSubstitution w = (ASelectWhenSubstitution) e;
 				moduleStringAppend(" \\/ ");

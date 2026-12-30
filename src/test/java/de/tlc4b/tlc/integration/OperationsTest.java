@@ -1,0 +1,33 @@
+package de.tlc4b.tlc.integration;
+
+import de.tlc4b.tlc.TLCResults.TLCResult;
+import de.tlc4b.util.TestUtil;
+
+import org.junit.Test;
+
+import static de.tlc4b.tlc.TLCResults.TLCResult.InvariantViolation;
+import static de.tlc4b.tlc.TLCResults.TLCResult.NoError;
+import static org.junit.Assert.assertEquals;
+
+/**
+ * Small machines that check whether operations have the correct behaviour.
+ */
+public class OperationsTest {
+
+	private static void check(TLCResult expected, String invariant, String operation) throws Exception {
+		String machine = "MACHINE Test\nVARIABLES v,w\nINVARIANT v : 0..9 & w : 0..9 & " + invariant
+			+ "\nINITIALISATION v,w := 0,0\nOPERATIONS\n" + operation + "\nEND";
+		assertEquals(expected, TestUtil.testString(machine));
+	}
+
+	@Test
+	public void testElseOfSelectIsOnlyEnabledIfNoOtherBranchIsEnabled() throws Exception {
+		check(NoError, "(w = 1 => v = 2)", "op = SELECT v = 0 THEN v := 1 WHEN v = 1 THEN v := 2 ELSE w := 1 END");
+		check(InvariantViolation, "w /= 1", "op = SELECT v = 0 THEN v := 1 WHEN v = 1 THEN v := 2 ELSE w := 1 END");
+	}
+
+	@Test
+	public void testSelectWithElseAndWithoutWhen() throws Exception {
+		check(NoError, "(w = 1 => v = 1)", "op = SELECT v = 0 THEN v := 1 ELSE w := 1 END");
+	}
+}
