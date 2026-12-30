@@ -47,4 +47,18 @@ public class DfidTest {
 			assertEquals(217, results.getNumberOfDistinctStates());
 		}
 	}
+
+	@Test
+	public void testDepthLimitReached() throws Exception {
+		for (int depth : new int[] { 0, 1, 5 }) {
+			TLCResults results = runDfid("Counter.mch", depth);
+			assertEquals(TLCResult.DepthLimitReached, results.getTLCResult());
+			assertEquals(Math.max(depth, 1), results.getNumberOfDistinctStates());
+		}
+	}
+
+	@Test
+	public void testErrorWithinDepthLimit() throws Exception {
+		assertEquals(TLCResult.Deadlock, runDfid("Counter.mch", 20).getTLCResult());
+	}
 }

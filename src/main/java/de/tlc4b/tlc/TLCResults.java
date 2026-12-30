@@ -45,11 +45,14 @@ public class TLCResults {
 
 	private int numberOfDistinctStates;
 	private int numberOfTransitions;
+	private boolean dfidStatistics;
 
 	private final TLCOutputInfo tlcOutputInfo;
 
 	public enum TLCResult {
-		Deadlock, Goal, InvariantViolation, ParseError, NoError, AssertionError, PropertiesError, EnumerationError, TLCError, TemporalPropertyViolation, WellDefinednessError, InitialStateError, Interrupted
+		Deadlock, Goal, InvariantViolation, ParseError, NoError, AssertionError, PropertiesError, EnumerationError, TLCError, TemporalPropertyViolation, WellDefinednessError, InitialStateError, Interrupted,
+		/** no error found up to the maximum depth (-dfid), but TLC did not confirm that all states were visited */
+		DepthLimitReached
 	}
 
 	public boolean hasTrace() {
@@ -112,7 +115,7 @@ public class TLCResults {
 			evalTrace();
 		}
 
-		if (tlcOutputInfo != null && tlcResult == TLCResult.NoError && tlcOutputInfo.hasInitialisation() && numberOfDistinctStates == 0) {
+		if (tlcOutputInfo != null && (tlcResult == TLCResult.NoError || tlcResult == TLCResult.DepthLimitReached) && tlcOutputInfo.hasInitialisation() && numberOfDistinctStates == 0) {
 			// Can not setup constants
 			tlcResult = TLCResult.InitialStateError;
 		}
@@ -205,16 +208,19 @@ public class TLCResults {
 
 	private void evalAllMessages() {
 
+		boolean hasError = false;
 		List<Message> messages = new ArrayList<>(TLC4BGlobals.getCurrentMessages());
 		for (Message m : messages) {
 			switch (m.getMessageClass()) {
 				case MP.ERROR:
+					hasError = true;
 					evalErrorMessage(m);
 					if (tlcResult == null) {
 						tlcErrorMessage = MP.getError(m.getMessageCode(), m.getParameters());
 					}
 					break;
 				case MP.TLCBUG:
+					hasError = true;
 					break;
 				case MP.STATE:
 					lengthOfTrace++;
@@ -231,6 +237,9 @@ public class TLCResults {
 
 		if (this.tlcErrorMessage != null) {
 			this.tlcResult = TLCResult.TLCError;
+		} else if (this.tlcResult == null && dfidStatistics && !hasError) {
+			// TLC reports neither success nor an error if the iterative deepening stops at the maximum depth
+			this.tlcResult = TLCResult.DepthLimitReached;
 		}
 	}
 
@@ -245,8 +254,10 @@ public class TLCResults {
 				endTime = m.getDate();
 				break;
 
-			case EC.TLC_STATS:
 			case EC.TLC_STATS_DFID:
+				dfidStatistics = true;
+				// fall through
+			case EC.TLC_STATS:
 				numberOfTransitions = Integer.parseInt(m.getParameters()[0]);
 				numberOfDistinctStates = Integer.parseInt(m.getParameters()[1]);
 				break;
