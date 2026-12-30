@@ -63,4 +63,13 @@ public class LogicalPredicatesTest {
 				+ "======";
 		TestUtil.compare(expected, machine);
 	}
+
+	@Test
+	public void testTruthAndFalsity() throws Exception {
+		String machine = "MACHINE test\n" + "PROPERTIES btrue or not(bfalse)\n" + "END";
+		String expected = "---- MODULE test ----\n"
+				+ "ASSUME TRUE \\/ \\neg(FALSE)\n"
+				+ "====";
+		TestUtil.compare(expected, machine);
+	}
 }

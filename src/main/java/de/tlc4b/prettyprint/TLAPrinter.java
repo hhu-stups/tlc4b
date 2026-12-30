@@ -1317,6 +1317,16 @@ public class TLAPrinter extends DepthFirstAdapter {
 	}
 
 	@Override
+	public void caseATruthPredicate(ATruthPredicate node) {
+		moduleStringAppend("TRUE");
+	}
+
+	@Override
+	public void caseAFalsityPredicate(AFalsityPredicate node) {
+		moduleStringAppend("FALSE");
+	}
+
+	@Override
 	public void caseAStringExpression(AStringExpression node) {
 		inAStringExpression(node);
 		moduleStringAppend("\"");
