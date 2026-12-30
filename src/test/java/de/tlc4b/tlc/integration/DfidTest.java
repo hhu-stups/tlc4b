@@ -87,4 +87,11 @@ public class DfidTest {
 		assertEquals(TLCResult.TLCError, results.getTLCResult());
 		assertTrue(results.getTLCErrorMessage(), results.getTLCErrorMessage().contains("liveness"));
 	}
+
+	@Test
+	public void testInvalidDepthIsRejected() {
+		for (String depth : new String[] { "-3", "abc", "99999999999" }) {
+			assertThrows(depth, TLC4BIOException.class, () -> run("Counter.mch", TLC4BOption.DFID.cliArg(), depth));
+		}
+	}
 }

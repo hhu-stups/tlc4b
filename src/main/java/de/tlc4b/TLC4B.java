@@ -343,11 +343,17 @@ public class TLC4B {
 				TLC4BGlobals.setWorkers(Integer.parseInt(workers));
 			}
 			if (line.hasOption(TLC4BOption.DFID.arg())) {
-				String dfid_initial_depth = line.getOptionValue(TLC4BOption.DFID.arg());
-				if (dfid_initial_depth == null) {
-					throw new TLC4BIOException("Error: Number required after option '-dfid'.");
+				String dfidDepth = line.getOptionValue(TLC4BOption.DFID.arg());
+				int depth;
+				try {
+					depth = Integer.parseInt(dfidDepth);
+				} catch (NumberFormatException e) {
+					throw new TLC4BIOException("Error: Number required after option '-dfid', but got '" + dfidDepth + "'.", e);
 				}
-				TLC4BGlobals.setDfidInitialDepth(Integer.parseInt(dfid_initial_depth));
+				if (depth < 0) {
+					throw new TLC4BIOException("Error: Non-negative number required after option '-dfid', but got '" + dfidDepth + "'.");
+				}
+				TLC4BGlobals.setDfidInitialDepth(depth);
 			}
 			if (TLC4BGlobals.getDfidInitialDepth() >= 0 && TLC4BGlobals.getWorkers() > 1) {
 				throw new TLC4BIOException("Error: Option '-dfid' does not support multiple workers, use '-workers 1'.");
