@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -19,6 +20,7 @@ import de.tlc4b.util.StopWatch;
 import tlc2.TLC;
 import tlc2.TLCGlobals;
 import tlc2.tool.fp.FPSetFactory;
+import tlc2.tool.fp.dfid.FPIntSet;
 
 import util.SimpleFilenameToStream;
 import util.ToolIO;
@@ -138,6 +140,7 @@ public final class TLCRunner {
 		ToolIO.setMode(ToolIO.SYSTEM);
 		ToolIO.setUserDir(path.getPath());
 		resetUniqueStringLocations();
+		DfidLevelReset.reset();
 
 		String[] args = buildTlcArgs(machineName).toArray(new String[0]);
 		TLC tlc = new TLC();
@@ -175,6 +178,24 @@ public final class TLCRunner {
 			us.setLoc(-1);
 		}
 		UniqueString.setVariableCount(0);
+	}
+
+	/**
+	 * TLC counts the current level of the iterative deepening (-dfid) in static fields of {@link FPIntSet},
+	 * which are never reset and survive between TLC runs in the same JVM.
+	 * A second DFID run would start with the final level of the previous run and may then never terminate.
+	 * The fields are protected, so they are only accessible from a subclass (which is never instantiated).
+	 */
+	private abstract static class DfidLevelReset extends FPIntSet {
+		private DfidLevelReset() throws RemoteException {
+			throw new AssertionError();
+		}
+
+		private static void reset() {
+			// same values as in the static initializer of FPIntSet
+			Level = 1;
+			Leveled = 0;
+		}
 	}
 
 	private static void closeThreads() {
