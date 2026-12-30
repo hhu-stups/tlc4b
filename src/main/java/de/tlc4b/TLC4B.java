@@ -135,8 +135,8 @@ public class TLC4B {
 		printOperationsCount(results);
 		// options
 		MP.printlnSilent("Used Options");
-		if (TLC4BGlobals.getDfidInitialDepth() > 0) // -1 if disabled
-			MP.printlnSilent("| Use DFS with initial depth: " + TLC4BGlobals.getDfidInitialDepth());
+		if (TLC4BGlobals.getDfidInitialDepth() >= 0) // -1 if disabled
+			MP.printlnSilent("| Use DFS with maximum depth: " + TLC4BGlobals.getDfidInitialDepth());
 		MP.printlnSilent("| Number of workers: " + TLC4BGlobals.getWorkers());
 		MP.printlnSilent("| Invariants check: " + TLC4BGlobals.isInvariant());
 		MP.printlnSilent("| Deadlock check: " + TLC4BGlobals.isDeadlockCheck());
