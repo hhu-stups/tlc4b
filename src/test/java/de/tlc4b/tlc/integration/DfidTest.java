@@ -16,6 +16,7 @@ import org.junit.rules.TemporaryFolder;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 
 public class DfidTest {
 	private static final String DIR = "./src/test/resources/dfid/";
@@ -70,5 +71,20 @@ public class DfidTest {
 			TLC4BOption.DFID.cliArg(), "20", TLC4BOption.WORKERS.cliArg(), "2"));
 		assertEquals(TLCResult.Deadlock, run("Counter.mch",
 			TLC4BOption.DFID.cliArg(), "20", TLC4BOption.WORKERS.cliArg(), "1").getTLCResult());
+	}
+
+	@Test
+	public void testSafetyLTLFormula() throws Exception {
+		// TLC checks these formulas as invariants, which is possible with DFID
+		assertEquals(TLCResult.TemporalPropertyViolation, run("Counter.mch",
+			TLC4BOption.DFID.cliArg(), "20", TLC4BOption.LTLFORMULA.cliArg(), "G {x < 7}").getTLCResult());
+	}
+
+	@Test
+	public void testLivenessLTLFormulaIsReported() throws Exception {
+		TLCResults results = run("Counter.mch",
+			TLC4BOption.DFID.cliArg(), "20", TLC4BOption.LTLFORMULA.cliArg(), "F {x = 7}");
+		assertEquals(TLCResult.TLCError, results.getTLCResult());
+		assertTrue(results.getTLCErrorMessage(), results.getTLCErrorMessage().contains("liveness"));
 	}
 }

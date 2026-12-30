@@ -166,6 +166,9 @@ public class TLC4B {
 			MP.println("States analysed: " + results.getNumberOfDistinctStates());
 			MP.println("Transitions fired: " + results.getNumberOfTransitions());
 			MP.println("Result: " + results.getResultString());
+			if (results.getTLCErrorMessage() != null) {
+				MP.println("TLC error message: " + results.getTLCErrorMessage());
+			}
 			if (results.getTLCResult() == TLCResults.TLCResult.DepthLimitReached) {
 				MP.println("No error found up to the maximum depth " + TLC4BGlobals.getDfidInitialDepth()
 					+ ", but the state space may not have been explored completely.");
