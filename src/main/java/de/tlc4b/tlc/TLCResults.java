@@ -374,6 +374,11 @@ public class TLCResults {
 					tlcResult = TLCResult.TemporalPropertyViolation;
 				} else if (kind.contains("invariant") && id.startsWith("Assertion")) {
 					tlcResult = TLCResult.AssertionError;
+				} else if (kind.contains("invariant") && id.startsWith("Invariant")) {
+					tlcResult = TLCResult.InvariantViolation;
+					violatedDefinition = id;
+				} else if (kind.contains("invariant") && id.equals("NotGoal")) {
+					tlcResult = TLCResult.Goal;
 				} else {
 					// just as fall-back
 					tlcResult = evaluatingParameter(m.getParameters());

@@ -30,4 +30,9 @@ public class OperationsTest {
 	public void testSelectWithElseAndWithoutWhen() throws Exception {
 		check(NoError, "(w = 1 => v = 1)", "op = SELECT v = 0 THEN v := 1 ELSE w := 1 END");
 	}
+
+	@Test
+	public void testConstantInvariant() throws Exception {
+		check(InvariantViolation, "1 = 2", "op = skip");
+	}
 }
