@@ -262,7 +262,7 @@ public class TLAPrinter extends DepthFirstAdapter {
 
 			for (POperation operation : tlaModule.getOperations()) {
 				String name = renamer.getNameOfRef(operation);
-				String actionName = name + "actions";
+				String actionName = name + "_action";
 				configFileString.append(actionName).append(" = ").append(actionName).append("\n");
 			}
 			configFileString.append("\n");
@@ -393,9 +393,11 @@ public class TLAPrinter extends DepthFirstAdapter {
 		for (int i = 0; i < invariants.size(); i++) {
 			Node inv = invariants.get(i);
 			moduleStringAppend("Invariant" + (i + 1) + " == ");
+			boolean preserved = false;
 			if (TLC4BGlobals.isPartialInvariantEvaluation()) {
 				List<Node> operations = invariantPreservationAnalysis.getPreservingOperations(inv);
 				if (!operations.isEmpty()) {
+					preserved = true;
 					moduleStringAppend("last_action \\in {");
 					for (int j = 0; j < operations.size(); j++) {
 						Node op = operations.get(j);
@@ -406,11 +408,11 @@ public class TLAPrinter extends DepthFirstAdapter {
 							moduleStringAppend(", ");
 						}
 					}
-					moduleStringAppend("} \\/ ");
+					moduleStringAppend("} \\/ (");
 				}
 			}
 			inv.apply(this);
-			moduleStringAppend("\n");
+			moduleStringAppend(preserved ? ")\n" : "\n");
 		}
 	}
 
