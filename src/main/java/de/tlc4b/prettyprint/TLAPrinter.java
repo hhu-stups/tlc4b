@@ -1003,7 +1003,9 @@ public class TLAPrinter extends DepthFirstAdapter {
 	@Override
 	public void caseAAssertionSubstitution(AAssertionSubstitution node) {
 		inAAssertionSubstitution(node);
+		moduleStringAppend("Assert(");
 		node.getPredicate().apply(this);
+		moduleStringAppend(", \"Predicate of ASSERT or precondition of an operation call is false.\")");
 		moduleStringAppend("\n\t/\\ ");
 		node.getSubstitution().apply(this);
 		outAAssertionSubstitution(node);

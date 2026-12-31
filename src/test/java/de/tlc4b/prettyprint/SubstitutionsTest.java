@@ -253,10 +253,10 @@ public class SubstitutionsTest {
 				+ "END";
 
 		String expected = "---- MODULE test ----\n"
-				+ "EXTENDS Naturals \n"
+				+ "EXTENDS Naturals, TLC \n"
 				+ "VARIABLES x \n"
 				+ "Invariant1 == x = 1\n"
-				+ "Init == 1 = 1 \n/\\ x = 1\n"
+				+ "Init == Assert(1 = 1, \"Predicate of ASSERT or precondition of an operation call is false.\") \n/\\ x = 1\n"
 				+ "Next == 1 = 2 /\\ UNCHANGED <<x>>\n"
 				+ "====";
 		TestUtil.compare(expected, machine);

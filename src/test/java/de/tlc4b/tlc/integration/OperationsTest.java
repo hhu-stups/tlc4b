@@ -7,6 +7,7 @@ import org.junit.Test;
 
 import static de.tlc4b.tlc.TLCResults.TLCResult.InvariantViolation;
 import static de.tlc4b.tlc.TLCResults.TLCResult.NoError;
+import static de.tlc4b.tlc.TLCResults.TLCResult.WellDefinednessError;
 import static org.junit.Assert.assertEquals;
 
 /**
@@ -29,6 +30,12 @@ public class OperationsTest {
 	@Test
 	public void testSelectWithElseAndWithoutWhen() throws Exception {
 		check(NoError, "(w = 1 => v = 1)", "op = SELECT v = 0 THEN v := 1 ELSE w := 1 END");
+	}
+
+	@Test
+	public void testAssert() throws Exception {
+		check(WellDefinednessError, "1 = 1", "op = ASSERT v = 0 THEN v := 1 END");
+		check(NoError, "1 = 1", "op = ASSERT v : 0..1 THEN v := 1 END");
 	}
 
 	@Test

@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import de.be4.classicalb.core.parser.analysis.DepthFirstAdapter;
 import de.be4.classicalb.core.parser.node.AAddExpression;
+import de.be4.classicalb.core.parser.node.AAssertionSubstitution;
 import de.be4.classicalb.core.parser.node.AAssignSubstitution;
 import de.be4.classicalb.core.parser.node.ACardExpression;
 import de.be4.classicalb.core.parser.node.AClosureExpression;
@@ -517,6 +518,11 @@ public class UsedStandardModules extends DepthFirstAdapter {
 
 	public void inAAssignSubstitution(AAssignSubstitution node) {
 		// function assignments are handled in "inAFunctionExpression"
+	}
+
+	@Override
+	public void inAAssertionSubstitution(AAssertionSubstitution node) {
+		extendedStandardModules.add(StandardModule.TLC); // operator Assert
 	}
 
 	@Override
