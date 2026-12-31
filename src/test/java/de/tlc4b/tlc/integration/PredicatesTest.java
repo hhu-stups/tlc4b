@@ -30,6 +30,11 @@ public class PredicatesTest {
 	}
 
 	@Test
+	public void testAppendWithoutOtherSequenceOperators() throws Exception {
+		check("([2] <- 3) = [2,3]");
+	}
+
+	@Test
 	public void testDifferenceOfFunctions() throws Exception {
 		check("{(1,2)} - {(3,4)} = {(1,2)}");
 	}

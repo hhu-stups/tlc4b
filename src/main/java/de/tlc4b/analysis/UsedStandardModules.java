@@ -35,6 +35,7 @@ import de.be4.classicalb.core.parser.node.AGreaterPredicate;
 import de.be4.classicalb.core.parser.node.AIdentityExpression;
 import de.be4.classicalb.core.parser.node.AImageExpression;
 import de.be4.classicalb.core.parser.node.AInsertFrontExpression;
+import de.be4.classicalb.core.parser.node.AInsertTailExpression;
 import de.be4.classicalb.core.parser.node.AIntSetExpression;
 import de.be4.classicalb.core.parser.node.AIntegerSetExpression;
 import de.be4.classicalb.core.parser.node.AIntervalExpression;
@@ -656,6 +657,10 @@ public class UsedStandardModules extends DepthFirstAdapter {
 		} else {
 			extendedStandardModules.add(StandardModule.SequencesAsRelations);
 		}
+	}
+
+	public void inAInsertTailExpression(AInsertTailExpression node) {
+		evalSequenceOrRelation(node);
 	}
 
 	public void inAInsertFrontExpression(AInsertFrontExpression node) {
