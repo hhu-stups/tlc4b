@@ -2,11 +2,14 @@ package de.tlc4b.tlc.integration;
 
 import de.tlc4b.TLC4BGlobals;
 import de.tlc4b.tlc.TLCResults;
+import de.tlc4b.tlc.TLCResults.TLCResult;
 import de.tlc4b.util.TestUtil;
 
 import org.junit.BeforeClass;
 import org.junit.Test;
 
+import static de.tlc4b.tlc.TLCResults.TLCResult.NoError;
+import static de.tlc4b.tlc.TLCResults.TLCResult.TemporalPropertyViolation;
 import static org.junit.Assert.assertEquals;
 
 /**
@@ -61,4 +64,15 @@ public class LTLTest {
 		assertEquals(TLCResults.TLCResult.TemporalPropertyViolation, TestUtil.test(a));
 	}
 
+	private static void checkFormula(TLCResult expected, String formula) throws Exception {
+		String machine = "MACHINE Test\nDEFINITIONS ASSERT_LTL == \"" + formula + "\"\nVARIABLES x\nINVARIANT x : 0..2\n"
+			+ "INITIALISATION x := 0\nOPERATIONS inc = SELECT x < 2 THEN x := x + 1 END; res = SELECT x = 2 THEN x := 0 END\nEND";
+		assertEquals(formula, expected, TestUtil.testString(machine));
+	}
+
+	@Test
+	public void testViolationOfPartOfFormula() throws Exception {
+		checkFormula(TemporalPropertyViolation, "G({x < 2}) & G(F({x = 0}))");
+		checkFormula(TemporalPropertyViolation, "{x = 1}");
+	}
 }

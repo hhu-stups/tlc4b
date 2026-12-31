@@ -297,10 +297,10 @@ public class TLCResults {
 					tlcResult = TLCResult.AssertionError;
 				} else if (m.getParameters()[0].equals("NotGoal")) {
 					tlcResult = TLCResult.Goal;
-				} else if (m.getParameters()[0].startsWith("ASSERT_LTL") || m.getParameters()[0].equals("ltl")) {
-					tlcResult = TLCResult.TemporalPropertyViolation;
-				} else {
+				} else if (m.getParameters()[0].startsWith("Invariant")) {
 					tlcResult = TLCResult.InvariantViolation;
+				} else { // TLC also checks (parts of) LTL formulas as invariants
+					tlcResult = TLCResult.TemporalPropertyViolation;
 				}
 				if (m.getParameters().length > 0) {
 					violatedDefinition = m.getParameters()[0];
@@ -349,6 +349,7 @@ public class TLCResults {
 				}
 				break;
 
+			case EC.TLC_PROPERTY_VIOLATED_INITIAL:
 			case EC.TLC_TEMPORAL_PROPERTY_VIOLATED:
 				tlcResult = TLCResult.TemporalPropertyViolation;
 				if (m.getParameters().length > 0) {
@@ -370,7 +371,7 @@ public class TLCResults {
 				String kind = m.getParameters()[0];
 				String id = m.getParameters()[1];
 				// third param should be "FALSE" (we are already in error case here)
-				if (kind.contains("property") && id.startsWith("ASSERT_LTL")) {
+				if (kind.contains("property") && (id.startsWith("ASSERT_LTL") || id.equals("ltl"))) {
 					tlcResult = TLCResult.TemporalPropertyViolation;
 				} else if (kind.contains("invariant") && id.startsWith("Assertion")) {
 					tlcResult = TLCResult.AssertionError;
