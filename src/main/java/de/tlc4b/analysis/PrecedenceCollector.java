@@ -180,7 +180,9 @@ public class PrecedenceCollector extends DepthFirstAdapter {
 		precedences.put(node, p);
 
 		Precedence parent = precedences.get(node.parent());
-		if (Precedence.makeBrackets(p, parent)) {
+		boolean isSubtrahend = node.parent() instanceof AMinusOrSetSubtractExpression
+				&& ((AMinusOrSetSubtractExpression) node.parent()).getRight() == node; // a - (b - c)
+		if (isSubtrahend || Precedence.makeBrackets(p, parent)) {
 			brackets.add(node);
 		}
 	}

@@ -14,6 +14,11 @@ public class PredicatesTest {
 	}
 
 	@Test
+	public void testBracketsAroundSubtrahend() throws Exception {
+		check("5-(3-1) = 3 & 5-3-1 = 1 & 5-(3+1) = 1 & 5-(4-(3-1)) = 3");
+	}
+
+	@Test
 	public void testUnaryMinus() throws Exception {
 		check("-(3-1) = -2 & -(2+3)*2 = -10 & #x.(x : {1} & -x = -1)");
 	}
