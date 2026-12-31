@@ -40,7 +40,7 @@ public class TLC4BGlobals {
 	private static int workers;
 	private static int dfid_initial_depth;
 
-	private static final List<Message> handledMessages = new ArrayList<>();
+	private static int numberOfHandledMessages = 0;
 	private static final Map<Location, Long> handledLineCounts = new HashMap<>();
 	private static final List<ExprNode> handledViolatedAssumptions = new ArrayList<>();
 
@@ -87,15 +87,14 @@ public class TLC4BGlobals {
 		OutputCollector.setModuleNode(null);
 		OutputCollector.setInitialState(null);
 		OutputCollector.setTrace(new ArrayList<>());
-		handledMessages.addAll(OutputCollector.getAllMessages());
+		numberOfHandledMessages = OutputCollector.getAllMessages().size();
 		handledLineCounts.putAll(OutputCollector.getLineCountTable());
 		handledViolatedAssumptions.addAll(OutputCollector.getViolatedAssumptions());
 	}
 
 	public static List<Message> getCurrentMessages() {
 		List<Message> messages = new ArrayList<>(OutputCollector.getAllMessages()); // all messages including old
-		messages.removeAll(handledMessages); // remove already handled messages from old checks
-		return messages;
+		return messages.subList(numberOfHandledMessages, messages.size()); // without already handled messages from old checks
 	}
 
 	public static Map<Location, Long> getCurrentLineCounts() {
