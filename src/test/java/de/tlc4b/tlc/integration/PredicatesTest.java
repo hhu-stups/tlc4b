@@ -1,0 +1,20 @@
+package de.tlc4b.tlc.integration;
+
+import de.tlc4b.util.TestUtil;
+
+import org.junit.Test;
+
+import static de.tlc4b.tlc.TLCResults.TLCResult.NoError;
+import static org.junit.Assert.assertEquals;
+
+public class PredicatesTest {
+
+	private static void check(String predicate) throws Exception {
+		assertEquals(predicate, NoError, TestUtil.testString("MACHINE Test\nASSERTIONS " + predicate + "\nEND"));
+	}
+
+	@Test
+	public void testUnaryMinus() throws Exception {
+		check("-(3-1) = -2 & -(2+3)*2 = -10 & #x.(x : {1} & -x = -1)");
+	}
+}

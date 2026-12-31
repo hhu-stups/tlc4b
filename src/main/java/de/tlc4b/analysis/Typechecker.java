@@ -713,6 +713,8 @@ public class Typechecker extends DepthFirstAdapter implements ITypechecker {
 		} catch (UnificationException e) {
 			throw new TypeErrorException("Excepted '" + getType(node) + "' , found 'INTEGER' in '-'", e);
 		}
+		setType(node.getExpression(), IntegerType.getInstance());
+		node.getExpression().apply(this);
 	}
 
 	@Override
