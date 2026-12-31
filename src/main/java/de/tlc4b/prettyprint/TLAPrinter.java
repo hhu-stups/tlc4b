@@ -2237,7 +2237,8 @@ public class TLAPrinter extends DepthFirstAdapter {
 		BType subtype = ((SetType) type).getSubtype();
 		if (subtype instanceof FunctionType) {
 			Node parent = node.parent();
-			if (parent instanceof AMemberPredicate && !typeRestrictor.isARemovedNode(parent)) {
+			if (parent instanceof AMemberPredicate && !typeRestrictor.isARemovedNode(parent)
+					&& !this.tlaModule.getInitPredicates().contains(parent)) {
 				moduleStringAppend(funcEleOfName);
 				moduleStringAppend("(");
 				((AMemberPredicate) parent).getLeft().apply(this);

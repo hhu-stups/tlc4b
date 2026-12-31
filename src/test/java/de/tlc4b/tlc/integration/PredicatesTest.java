@@ -4,6 +4,7 @@ import de.tlc4b.util.TestUtil;
 
 import org.junit.Test;
 
+import static de.tlc4b.tlc.TLCResults.TLCResult.InvariantViolation;
 import static de.tlc4b.tlc.TLCResults.TLCResult.NoError;
 import static org.junit.Assert.assertEquals;
 
@@ -36,5 +37,13 @@ public class PredicatesTest {
 	@Test
 	public void testDomainOfSetComprehensionWithOneVariable() throws Exception {
 		check("dom({x | x : {({0},1),({2},3)} & x /= ({0},1)}) = {{2}}");
+	}
+
+	@Test
+	public void testConstantPartialFunction() throws Exception {
+		String machine = "MACHINE Test\nCONSTANTS k, j\nPROPERTIES k : 0..1 +-> BOOL & j : 0..1 & j = j\n"
+			+ "VARIABLES v\nINVARIANT v /= %s\nINITIALISATION v := card(k)\nOPERATIONS op = skip\nEND";
+		assertEquals(NoError, TestUtil.testString(String.format(machine, "3")));
+		assertEquals(InvariantViolation, TestUtil.testString(String.format(machine, "2")));
 	}
 }

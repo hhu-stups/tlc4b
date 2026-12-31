@@ -105,7 +105,6 @@ public class ConstantsEvaluator extends DepthFirstAdapter {
 
 				for (Node val : idValues) {
 					HashSet<Node> idsInVal = dependsOnIdentifierTable.get(val);
-					idsInVal.remove(id);
 					if (idsInVal.isEmpty()) {
 						valueOfIdentifier.put(id, val);
 						removeIdentifier(ids, id);
