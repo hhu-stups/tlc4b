@@ -22,4 +22,9 @@ public class PredicatesTest {
 	public void testEmptyProductIsOne() throws Exception {
 		check("PI(x).(x : {1,2} & x > 5 | x) = 1");
 	}
+
+	@Test
+	public void testDomainOfSetComprehensionWithOneVariable() throws Exception {
+		check("dom({x | x : {({0},1),({2},3)} & x /= ({0},1)}) = {{2}}");
+	}
 }

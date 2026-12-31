@@ -105,7 +105,7 @@ public class SetComprehensionOptimizer extends DepthFirstAdapter {
 			AEventBComprehensionSetExpression eventBcomprehension = new AEventBComprehensionSetExpression(ids, new ACoupleExpression(exprs), member);
 			setSourcePosition(node, eventBcomprehension);
 
-			if (!parentDomainExprsList.isEmpty()) {
+			if (max > 0) {
 				ADomainExpression aDomainExpression = parentDomainExprsList.get(max - 1);
 				aDomainExpression.replaceBy(eventBcomprehension);
 			} else {
