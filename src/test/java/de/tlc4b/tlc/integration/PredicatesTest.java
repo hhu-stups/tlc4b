@@ -24,6 +24,11 @@ public class PredicatesTest {
 	}
 
 	@Test
+	public void testDifferenceOfFunctions() throws Exception {
+		check("{(1,2)} - {(3,4)} = {(1,2)}");
+	}
+
+	@Test
 	public void testDomainOfSetComprehensionWithOneVariable() throws Exception {
 		check("dom({x | x : {({0},1),({2},3)} & x /= ({0},1)}) = {{2}}");
 	}

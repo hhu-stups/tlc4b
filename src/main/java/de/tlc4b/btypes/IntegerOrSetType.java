@@ -30,6 +30,9 @@ public class IntegerOrSetType extends AbstractHasFollowers {
 			this.setFollowersTo(other, typechecker);
 			return other;
 		}
+		if (other instanceof FunctionType) {
+			return other.unify(this, typechecker); // becomes a set of pairs
+		}
 		throw new RuntimeException();
 	}
 
