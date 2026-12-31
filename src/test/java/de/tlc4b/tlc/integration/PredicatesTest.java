@@ -46,4 +46,10 @@ public class PredicatesTest {
 		assertEquals(NoError, TestUtil.testString(String.format(machine, "3")));
 		assertEquals(InvariantViolation, TestUtil.testString(String.format(machine, "2")));
 	}
+
+	@Test
+	public void testCartesianProductOfGeneralUnion() throws Exception {
+		check("union({{1},{2}}) * {3} = {(1,3),(2,3)}");
+		check("UNION(x).(x : 1..2 | {x}) * {3} = {(1,3),(2,3)}");
+	}
 }

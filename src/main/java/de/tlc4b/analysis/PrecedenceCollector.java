@@ -57,6 +57,8 @@ public class PrecedenceCollector extends DepthFirstAdapter {
 		put("AUnionExpression", 8, 8, true);
 		put("AIntersectionExpression", 8, 8, true);
 		put("AUnionExpression", 8, 8, true);
+		put("AGeneralUnionExpression", 8, 8, false);
+		put("AQuantifiedUnionExpression", 8, 8, false);
 		put("ASetSubtractionExpression", 8, 8, false);
 		put("AIntervalExpression", 9, 9, true);
 

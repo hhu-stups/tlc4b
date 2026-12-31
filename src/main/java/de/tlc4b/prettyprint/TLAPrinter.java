@@ -2586,6 +2586,7 @@ public class TLAPrinter extends DepthFirstAdapter {
 
 	@Override
 	public void caseAQuantifiedUnionExpression(AQuantifiedUnionExpression node) {
+		inAQuantifiedUnionExpression(node);
 		List<PExpression> copy = new ArrayList<>(node.getIdentifiers());
 
 		moduleStringAppend("UNION({");
@@ -2606,6 +2607,7 @@ public class TLAPrinter extends DepthFirstAdapter {
 			moduleStringAppend("}");
 			moduleStringAppend("})");
 		}
+		outAQuantifiedUnionExpression(node);
 	}
 
 	@Override
