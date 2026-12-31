@@ -42,7 +42,7 @@ Sigma(S) ==
 
 RECURSIVE Pi(_)
 Pi(S) ==
-    IF S = {} THEN 0
+    IF S = {} THEN 1
     ELSE
       LET
         e == CHOOSE e \in S: TRUE

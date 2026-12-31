@@ -17,4 +17,9 @@ public class PredicatesTest {
 	public void testUnaryMinus() throws Exception {
 		check("-(3-1) = -2 & -(2+3)*2 = -10 & #x.(x : {1} & -x = -1)");
 	}
+
+	@Test
+	public void testEmptyProductIsOne() throws Exception {
+		check("PI(x).(x : {1,2} & x > 5 | x) = 1");
+	}
 }
