@@ -71,4 +71,16 @@ public class DefinitionsTest {
 				+ "======";
 		TestUtil.compare(expected, machine);
 	}
+
+	@Test
+	public void testDefinitionCallAsArgument() throws Exception {
+		String machine = "MACHINE test\n"
+				+ "DEFINITIONS one == 1; double(y) == y + y; quad(y) == double(double(y))\n"
+				+ "PROPERTIES quad(one) = 4\n" + "END";
+
+		String expected = "---- MODULE test----\n" + "EXTENDS Naturals\n"
+				+ "ASSUME 1 + 1 + 1 + 1 = 4\n"
+				+ "======";
+		TestUtil.compare(expected, machine);
+	}
 }

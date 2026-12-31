@@ -2,7 +2,6 @@ package de.tlc4b.analysis.transformation;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
@@ -116,7 +115,7 @@ public class DefinitionsEliminator extends DepthFirstAdapter {
 
 		ASubstitutionDefinitionDefinition clone = (ASubstitutionDefinitionDefinition) definitions.getDefinition(name).clone();
 		Map<String, PExpression> context = new HashMap<>();
-		handleParameters(new LinkedList<>(node.getParameters()), clone.getParameters(), context);
+		handleParameters(node.getParameters(), clone.getParameters(), context);
 
 		contextStack.add(context);
 		clone.getRhs().apply(this);
@@ -132,7 +131,7 @@ public class DefinitionsEliminator extends DepthFirstAdapter {
 
 		AExpressionDefinitionDefinition clone = (AExpressionDefinitionDefinition) definitions.getDefinition(name).clone();
 		Map<String, PExpression> context = new HashMap<>();
-		handleParameters(new LinkedList<>(node.getParameters()), clone.getParameters(), context);
+		handleParameters(node.getParameters(), clone.getParameters(), context);
 
 		contextStack.add(context);
 		clone.getRhs().apply(this);
@@ -148,7 +147,7 @@ public class DefinitionsEliminator extends DepthFirstAdapter {
 
 		APredicateDefinitionDefinition clone = (APredicateDefinitionDefinition) definitions.getDefinition(name).clone();
 		Map<String, PExpression> context = new HashMap<>();
-		handleParameters(new LinkedList<>(node.getParameters()), clone.getParameters(), context);
+		handleParameters(node.getParameters(), clone.getParameters(), context);
 
 		contextStack.add(context);
 		clone.getRhs().apply(this);
@@ -182,7 +181,7 @@ public class DefinitionsEliminator extends DepthFirstAdapter {
 
 	private void handleParameters(List<PExpression> arguments, List<PExpression> cloneArguments, Map<String, PExpression> context) {
 		for (int i = 0; i < cloneArguments.size(); i++) {
-			arguments.get(i).apply(this);
+			arguments.get(i).apply(this); // this can replace the argument in the list
 			AIdentifierExpression param = (AIdentifierExpression) cloneArguments.get(i);
 			context.put(Utils.getTIdentifierListAsString(param.getIdentifier()), arguments.get(i));
 		}
