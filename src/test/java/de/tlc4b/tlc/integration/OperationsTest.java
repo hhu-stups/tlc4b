@@ -42,4 +42,12 @@ public class OperationsTest {
 	public void testConstantInvariant() throws Exception {
 		check(InvariantViolation, "1 = 2", "op = skip");
 	}
+
+	@Test
+	public void testRecordFieldAssignment() throws Exception {
+		String machine = "MACHINE Test\nVARIABLES r\nINVARIANT r : struct(a:0..2,n:struct(b:0..2)) & r'n'b /= 2\n"
+			+ "INITIALISATION r := rec(a:0,n:rec(b:0))\nOPERATIONS op1 = r'a := 1; op2 = SELECT r'a = 1 THEN r'n'b := %s END\nEND";
+		assertEquals(NoError, TestUtil.testString(String.format(machine, "r'a")));
+		assertEquals(InvariantViolation, TestUtil.testString(String.format(machine, "r'a + 1")));
+	}
 }

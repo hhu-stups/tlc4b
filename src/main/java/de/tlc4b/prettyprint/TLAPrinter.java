@@ -742,6 +742,13 @@ public class TLAPrinter extends DepthFirstAdapter {
 				printAssignmentRhs(parent, right);
 				moduleStringAppend(">>})");
 			}
+		} else if (left instanceof ARecordFieldExpression) {
+			ARecordFieldExpression field = (ARecordFieldExpression) left;
+			moduleStringAppend("[");
+			printAssignmentFunctionalOverrideBase(field.getRecord());
+			moduleStringAppend(" EXCEPT !." + field.getIdentifier().getText() + " = ");
+			printAssignmentRhs(parent, right);
+			moduleStringAppend("]");
 		} else {
 			throw new NotSupportedException("Unsupported assignment lhs: " + left);
 		}
@@ -843,6 +850,9 @@ public class TLAPrinter extends DepthFirstAdapter {
 				moduleStringAppend("{}");
 			}
 			moduleStringAppend(")");
+		} else if (e instanceof ARecordFieldExpression) {
+			printAssignmentFunctionalOverrideBase(((ARecordFieldExpression) e).getRecord());
+			moduleStringAppend("." + ((ARecordFieldExpression) e).getIdentifier().getText());
 		} else {
 			throw new NotSupportedException("Unsupported assignment lhs: " + e);
 		}
