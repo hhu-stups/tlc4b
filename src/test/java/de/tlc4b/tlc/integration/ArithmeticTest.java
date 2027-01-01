@@ -69,4 +69,13 @@ public class ArithmeticTest {
 			assertEquals(expression, TLCResults.TLCResult.WellDefinednessError, TestUtil.testString(machine));
 		}
 	}
+
+	@Test
+	public void testOtherWellDefinednessErrors() throws Exception {
+		for (String predicate : new String[] {"max({}) = 1", "min({}) = 1", "first([]) = 1", "last([]) = 1",
+				"[1,2](3) = 1", "tail([]) = []", "2 ** (-1) = 1", "iterate({(1,2)},-1) = {}"}) {
+			String machine = "MACHINE Test\nPROPERTIES " + predicate + "\nEND";
+			assertEquals(predicate, TLCResults.TLCResult.WellDefinednessError, TestUtil.testString(machine));
+		}
+	}
 }

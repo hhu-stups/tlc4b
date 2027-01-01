@@ -417,7 +417,12 @@ public class TLCResults {
 			} else if (s.contains("In applying the function")
 				|| s.contains("which is not in the domain of the function")
 				|| s.contains("tlc2.module.TLC.Assert")
-				|| (s.contains("CHOOSE x \\in S: P, but no element of S satisfied P") && s.contains("module FunctionsAsRelations"))
+				|| (s.contains("CHOOSE x \\in S: P, but no element of S satisfied P")
+					&& (s.contains("module FunctionsAsRelations") || s.contains("module BBuiltIns"))) // e.g. max({})
+				|| s.contains("to the empty sequence") // e.g. first([])
+				|| s.contains("which is out of domain") || s.contains("which is out of bounds") // e.g. [1,2](3)
+				|| s.contains("The second argument of ^ should be a natural number")
+				|| s.contains("The first argument of Assert evaluated to FALSE") // e.g. iterate(r,-1)
 				// messages from BBuiltIns:
 				|| s.contains("Both operands of the modulo operator must be natural numbers")
 				|| s.contains("Division by zero")
