@@ -61,4 +61,12 @@ public class ArithmeticTest {
 			assertEquals(expression, TLCResults.TLCResult.WellDefinednessError, TestUtil.testString(machine));
 		}
 	}
+
+	@Test
+	public void testLastFrontAndTailOfEmptySequence() throws Exception {
+		for (String expression : new String[] {"front([])", "last([[1]] \\|/ 1)", "front({x| x : {(1,1)} & 1 = 2})", "tail({x| x : {(1,1)} & 1 = 2})"}) {
+			String machine = "MACHINE Test\nPROPERTIES " + expression + " = {}\nEND";
+			assertEquals(expression, TLCResults.TLCResult.WellDefinednessError, TestUtil.testString(machine));
+		}
+	}
 }

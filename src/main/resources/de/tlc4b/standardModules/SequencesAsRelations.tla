@@ -63,7 +63,7 @@ RelSeqSize(s) ==
  \* The size of the sequence s
 
 RelSeqTail(s) ==
-  WDcheck({<<x[1]-1,x[2]>> : x \in {x \in s : x[1] # 1}}, SeqTest(s), "Error: The argument of the tail-operator should be a sequence.")
+  WDcheck({<<x[1]-1,x[2]>> : x \in {x \in s : x[1] # 1}}, SeqTest(s) /\ s # {}, "Error: The argument of the tail-operator should be a non-empty sequence.")
  \* The tail of the sequence s
 
 RelSeqConcat(s1, s2) ==
@@ -95,8 +95,8 @@ RelSeqReverse(s) ==
 RelSeqFront(s) ==
   WDcheck(
     {x \in s : x[1] # Cardinality(s)},
-    SeqTest(s),
-    "Error: The argument of the front-operator should be a sequence."
+    SeqTest(s) /\ s # {},
+    "Error: The argument of the front-operator should be a non-empty sequence."
   )
  \* The front of the sequence s (all but last element)
 

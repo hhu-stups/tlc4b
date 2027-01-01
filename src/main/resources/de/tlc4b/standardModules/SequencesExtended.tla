@@ -3,10 +3,16 @@ EXTENDS Naturals, FiniteSets, Sequences, TLC
 
 LOCAL Range(f) == {f[x] :x \in DOMAIN f} 
 
-Last(s) == s[Len(s)]
+Last(s) ==
+    IF Assert(s # <<>>, "Error: The argument of the last-operator should be a non-empty sequence.")
+    THEN s[Len(s)]
+    ELSE 0 \* dummy
  \* The last element of the sequence s
 
-Front(s) == [i \in 1..(Len(s)-1) |-> s[i]]
+Front(s) ==
+    IF Assert(s # <<>>, "Error: The argument of the front-operator should be a non-empty sequence.")
+    THEN [i \in 1..(Len(s)-1) |-> s[i]]
+    ELSE <<>> \* dummy
  \* The sequence s without its last element.
 
 Prepend(e, s) == [i \in 1..(Len(s)+1) |-> IF i = 1 THEN e ELSE s[i-1]]
