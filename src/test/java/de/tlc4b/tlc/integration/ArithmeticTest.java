@@ -54,4 +54,11 @@ public class ArithmeticTest {
 		assertEquals(TLCResults.TLCResult.WellDefinednessError, TestUtil.testString(machine));
 	}
 
+	@Test
+	public void testInvalidNumberOfSequenceElements() throws Exception {
+		for (String expression : new String[] {"[1,2] /|\\ 3", "[1,2] \\|/ 3"}) {
+			String machine = "MACHINE Test\nPROPERTIES " + expression + " = [1]\nEND";
+			assertEquals(expression, TLCResults.TLCResult.WellDefinednessError, TestUtil.testString(machine));
+		}
+	}
 }

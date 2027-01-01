@@ -55,14 +55,14 @@ Conc(S) == IF S = <<>>
 TakeFirstElements(s, n) == 
     IF n \in 0..Len(s)
     THEN [i \in 1..n |-> s[i]] 
-    ELSE Assert(n \in 0..Cardinality(s),
+    ELSE Assert(n \in 0..Len(s),
     	     "The second argument of the take-first-operator is an invalid number.")
  \* Taking the first n elements of the sequence s.                         
 
 DropFirstElements(s, n) == 
     IF n \in 0..Len(s)
     THEN [i \in 1..(Len(s)-n) |-> s[n + i]] 
-    ELSE Assert(n \in 0..Cardinality(s),
+    ELSE Assert(n \in 0..Len(s),
     	     "The second argument of the drop-first-operator is an invalid number.")
  \* Dropping the first n elements of the sequence s                           
 =============================================================================
