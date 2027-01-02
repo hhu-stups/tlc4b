@@ -37,7 +37,8 @@ public class RepeatedInProcessRunTest {
 
 	@Test
 	public void testCoverageIsOnlyUsedInOneRun() throws Exception {
-		String machine = "./src/test/resources/ltl/CounterLTL.mch";
+		// without LTL formulas: liveness checking is not reliable for repeated runs in the same JVM before TLA Tools 1.8.0
+		String machine = "./src/test/resources/basics/ELSEIF.mch";
 
 		Thread.sleep(1100); // see above
 		TLC4B.run(new String[] { machine, TLC4BOption.COVERAGE.cliArg() });
