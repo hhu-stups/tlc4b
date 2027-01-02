@@ -33,6 +33,12 @@ public class OperationsTest {
 	}
 
 	@Test
+	public void testIfWithElsifAndWithoutElse() throws Exception {
+		check(NoError, "1 = 1", "op(p) = PRE p : 1..3 THEN IF p = 1 THEN v := 5 ELSIF p = 2 THEN w := p END END");
+		check(NoError, "1 = 1", "op = BEGIN v := 1 || IF v = 1 THEN skip END END");
+	}
+
+	@Test
 	public void testAssert() throws Exception {
 		check(WellDefinednessError, "1 = 1", "op = ASSERT v = 0 THEN v := 1 END");
 		check(NoError, "1 = 1", "op = ASSERT v : 0..1 THEN v := 1 END");

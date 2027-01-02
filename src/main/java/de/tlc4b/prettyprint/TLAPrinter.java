@@ -927,7 +927,7 @@ public class TLAPrinter extends DepthFirstAdapter {
 		if (node.getElse() != null) {
 			node.getElse().apply(this);
 		} else {
-			printUnchangedVariablesNull(node, false);
+			printUnchangedVariablesNull(node);
 		}
 
 		moduleStringAppend(")");
@@ -948,7 +948,7 @@ public class TLAPrinter extends DepthFirstAdapter {
 		if (node.getElse() != null) {
 			node.getElse().apply(this);
 		} else {
-			printUnchangedVariablesNull(node, false);
+			printUnchangedVariablesNull(node);
 		}
 		moduleStringAppend(")");
 		printUnchangedVariables(node, true);
@@ -963,25 +963,22 @@ public class TLAPrinter extends DepthFirstAdapter {
 		printUnchangedVariables(node, true);
 	}
 
-	public void printUnchangedVariablesNull(Node node, boolean printAnd) {
+	/** The missing ELSE branch of an IF substitution. */
+	private void printUnchangedVariablesNull(Node node) {
 		HashSet<Node> unchangedVariablesSet = missingVariableFinder.getUnchangedVariablesNull(node);
-		if (null != unchangedVariablesSet) {
-			List<Node> unchangedVariables = new ArrayList<>(
-				unchangedVariablesSet);
-			if (!unchangedVariables.isEmpty()) {
-				if (printAnd) {
-					moduleStringAppend(" /\\");
-				}
-				moduleStringAppend(" UNCHANGED <<");
-				for (int i = 0; i < unchangedVariables.size(); i++) {
-					unchangedVariables.get(i).apply(this);
-					if (i < unchangedVariables.size() - 1) {
-						moduleStringAppend(", ");
-					}
-				}
-				moduleStringAppend(">>");
+		if (unchangedVariablesSet == null || unchangedVariablesSet.isEmpty()) { // null in the initialisation
+			moduleStringAppend("TRUE");
+			return;
+		}
+		List<Node> unchangedVariables = new ArrayList<>(unchangedVariablesSet);
+		moduleStringAppend("UNCHANGED <<");
+		for (int i = 0; i < unchangedVariables.size(); i++) {
+			unchangedVariables.get(i).apply(this);
+			if (i < unchangedVariables.size() - 1) {
+				moduleStringAppend(", ");
 			}
 		}
+		moduleStringAppend(">>");
 	}
 
 	@Override

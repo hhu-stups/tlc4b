@@ -227,7 +227,7 @@ public class UnchangedVariablesFinder extends DepthFirstAdapter {
 			expectedVariablesTable.put(node.getElse(), foundVariables);
 			node.getElse().apply(this);
 		} else {
-			unchangedVariablesNull.put(node, assignedIdentifiersTable.get(node.getThen()));
+			unchangedVariablesNull.put(node, foundVariables);
 		}
 
 	}
