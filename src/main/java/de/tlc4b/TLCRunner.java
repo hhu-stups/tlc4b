@@ -102,6 +102,10 @@ public final class TLCRunner {
 			list.add("-nowarning");
 			list.add("-coverage");
 			list.add("" + 60);
+		} else {
+			// both are also set by the options above and not reset by TLC
+			TLCGlobals.coverageInterval = -1;
+			TLCGlobals.warn = true;
 		}
 
 		list.add("-maxSetSize");

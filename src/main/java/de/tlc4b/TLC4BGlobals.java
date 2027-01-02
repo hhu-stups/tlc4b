@@ -79,7 +79,7 @@ public class TLC4BGlobals {
 		createTraceFile = true;
 
 		resetOutputCollector();
-		// TODO: do we also have to reset TLCGlobals?
+		// TLCGlobals are reset in TLCRunner.buildTlcArgs
 	}
 
 	private static void resetOutputCollector() {

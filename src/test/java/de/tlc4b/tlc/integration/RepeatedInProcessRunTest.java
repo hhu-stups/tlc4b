@@ -7,8 +7,12 @@ import de.tlc4b.tlc.TLCResults;
 
 import org.junit.Test;
 
+import tlc2.TLCGlobals;
+
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
 public class RepeatedInProcessRunTest {
 
@@ -29,5 +33,20 @@ public class RepeatedInProcessRunTest {
 			assertNotNull(machine, results);
 			assertEquals(machine, TLCResults.TLCResult.NoError, results.getTLCResult());
 		}
+	}
+
+	@Test
+	public void testCoverageIsOnlyUsedInOneRun() throws Exception {
+		String machine = "./src/test/resources/ltl/CounterLTL.mch";
+
+		Thread.sleep(1100); // see above
+		TLC4B.run(new String[] { machine, TLC4BOption.COVERAGE.cliArg() });
+		assertTrue(TLCGlobals.isCoverageEnabled());
+		assertFalse(TLCGlobals.warn);
+
+		Thread.sleep(1100);
+		TLC4B.run(new String[] { machine });
+		assertFalse(TLCGlobals.isCoverageEnabled());
+		assertTrue(TLCGlobals.warn);
 	}
 }
