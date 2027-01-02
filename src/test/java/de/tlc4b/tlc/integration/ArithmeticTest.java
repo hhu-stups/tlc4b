@@ -78,4 +78,10 @@ public class ArithmeticTest {
 			assertEquals(predicate, TLCResults.TLCResult.WellDefinednessError, TestUtil.testString(machine));
 		}
 	}
+
+	@Test
+	public void testCardinalityOfInfiniteSet() throws Exception {
+		String machine = "MACHINE Test\nASSERTIONS card(NATURAL) > 2\nEND";
+		assertEquals(TLCResults.TLCResult.EnumerationError, TestUtil.testString(machine));
+	}
 }

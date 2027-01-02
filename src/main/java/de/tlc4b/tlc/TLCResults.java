@@ -307,14 +307,9 @@ public class TLCResults {
 				}
 				break;
 
-			case EC.TLC_INITIAL_STATE: {
-				String arg1 = m.getParameters()[0];
-				if (arg1.contains("Attempted to compute the number of elements in the overridden")) {
-					// TODO
-				}
+			case EC.TLC_INITIAL_STATE:
 				tlcResult = TLCResult.EnumerationError;
-				return;
-			}
+				break;
 
 			case EC.TLC_DEADLOCK_REACHED:
 				tlcResult = TLCResult.Deadlock;
@@ -408,7 +403,8 @@ public class TLCResults {
 		for (String s : params) {
 			if (s == null) {
 				break;
-			} else if (s.contains("not enumerable")) {
+			} else if (s.contains("not enumerable")
+				|| s.contains("Attempted to compute cardinality of the value")) { // of an infinite set, e.g. card(NATURAL)
 				return TLCResult.EnumerationError;
 			} else if (s.contains("The invariant of Assertion")) {
 				return TLCResult.AssertionError;
