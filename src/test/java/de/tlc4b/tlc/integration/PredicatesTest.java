@@ -25,6 +25,13 @@ public class PredicatesTest {
 	}
 
 	@Test
+	public void testProjectionsWithoutTypes() throws Exception {
+		check("prj1((1,TRUE)) = 1 & prj2((1,TRUE)) = TRUE & prj1(((1,2),3)) = (1,2)");
+		check("prj2(prj1(((1,2),3))) = 2 & -prj1((1,2)) = -1 & prj1(({1|->2},3))(1) = 2");
+		check("{x| x : (1..2)*(3..4) & prj2(x) = 3} = {(1,3), (2,3)}");
+	}
+
+	@Test
 	public void testEmptyProductIsOne() throws Exception {
 		check("PI(x).(x : {1,2} & x > 5 | x) = 1");
 	}

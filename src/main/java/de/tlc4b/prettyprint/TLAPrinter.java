@@ -2062,6 +2062,16 @@ public class TLAPrinter extends DepthFirstAdapter {
 	public void caseAFunctionExpression(AFunctionExpression node) {
 		inAFunctionExpression(node);
 
+		// prj1(e) and prj2(e) without types: (e)[1] and (e)[2]
+		boolean first = node.getIdentifier() instanceof AEventBFirstProjectionV2Expression;
+		if (first || node.getIdentifier() instanceof AEventBSecondProjectionV2Expression) {
+			moduleStringAppend("(");
+			node.getParameters().get(0).apply(this);
+			moduleStringAppend(first ? ")[1]" : ")[2]");
+			outAFunctionExpression(node);
+			return;
+		}
+
 		if (node.getIdentifier() instanceof AIdentifierExpression) {
 			AIdentifierExpression id = (AIdentifierExpression) node.getIdentifier();
 			String name = Utils.getTIdentifierListAsString(id.getIdentifier());

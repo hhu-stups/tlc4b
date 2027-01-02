@@ -1964,6 +1964,20 @@ public class Typechecker extends DepthFirstAdapter implements ITypechecker {
 		node.getExp2().apply(this);
 	}
 
+	/** prj1 without types, e.g. prj1(e) */
+	@Override
+	public void caseAEventBFirstProjectionV2Expression(AEventBFirstProjectionV2Expression node) {
+		PairType pair = new PairType(new UntypedType(), new UntypedType());
+		unify(getType(node), new FunctionType(pair, pair.getFirst()), node);
+	}
+
+	/** prj2 without types, e.g. prj2(e) */
+	@Override
+	public void caseAEventBSecondProjectionV2Expression(AEventBSecondProjectionV2Expression node) {
+		PairType pair = new PairType(new UntypedType(), new UntypedType());
+		unify(getType(node), new FunctionType(pair, pair.getSecond()), node);
+	}
+
 	@Override
 	public void caseASecondProjectionExpression(ASecondProjectionExpression node) {
 		UntypedType t = new UntypedType();
