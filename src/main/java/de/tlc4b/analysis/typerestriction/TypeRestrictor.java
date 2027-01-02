@@ -54,6 +54,7 @@ import de.tlc4b.analysis.MachineContext;
 import de.tlc4b.analysis.Typechecker;
 import de.tlc4b.btypes.BType;
 import de.tlc4b.exceptions.NotSupportedException;
+import de.tlc4b.exceptions.TypeErrorException;
 import de.tlc4b.ltl.LTLFormulaVisitor;
 
 public class TypeRestrictor extends DepthFirstAdapter {
@@ -490,6 +491,10 @@ public class TypeRestrictor extends DepthFirstAdapter {
 				BType conType = typechecker.getType(e);
 				if (conType == null) {
 					conType = typechecker.getType(machineContext.getReferenceNode(e));
+				}
+				if (conType.isUntyped()) {
+					throw new TypeErrorException("Can not infer type of local variable '" + Utils.getAIdentifierAsString((AIdentifierExpression) e)
+						+ "' at position: " + e.getStartPos());
 				}
 				if (conType.containsInfiniteType()
 						&& !(e.parent() instanceof ALambdaExpression)

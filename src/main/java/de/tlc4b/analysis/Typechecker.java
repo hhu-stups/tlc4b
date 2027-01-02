@@ -31,10 +31,7 @@ import de.tlc4b.exceptions.UnificationException;
 import de.tlc4b.ltl.LTLBPredicate;
 import de.tlc4b.ltl.LTLFormulaVisitor;
 
-/**
- * TODO we need a second run over the AST to check if all local variables have a
- * type. This run should be performed after the normal model checking task.
- */
+/** It is checked later in the TypeRestrictor whether all local variables have a type. */
 public class Typechecker extends DepthFirstAdapter implements ITypechecker {
 
 	private final Hashtable<Node, BType> types;
