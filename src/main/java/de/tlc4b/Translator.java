@@ -89,6 +89,9 @@ public class Translator {
 
 	public void translate() {
 		start.apply(new UnsupportedConstructsFinder());
+		if (parsedMachines != null) {
+			parsedMachines.values().forEach(machine -> machine.apply(new UnsupportedConstructsFinder()));
+		}
 
 		// ast transformation
 		SeesEliminator.eliminateSeesClauses(start, parsedMachines);

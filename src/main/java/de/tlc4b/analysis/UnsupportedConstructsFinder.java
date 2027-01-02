@@ -1,6 +1,7 @@
 package de.tlc4b.analysis;
 
 import java.io.StringWriter;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -90,7 +91,7 @@ public class UnsupportedConstructsFinder extends DepthFirstAdapter {
 		}
 	}
 
-	// quick fix: ignore labels and descriptions FIXME: improve
+	// quick fix: ignore all pragmas, i.e. labels, descriptions and generated FIXME: improve
 	@Override
 	public void caseALabelPredicate(ALabelPredicate node) {
 		node.getPredicate().apply(this);
@@ -119,5 +120,44 @@ public class UnsupportedConstructsFinder extends DepthFirstAdapter {
 	public void caseADescriptionSet(ADescriptionSet node) {
 		node.getSet().apply(this);
 		node.replaceBy(node.getSet());
+	}
+
+	@Override
+	public void caseADescriptionMachineClause(ADescriptionMachineClause node) {
+		node.getMachineClause().apply(this);
+		node.replaceBy(node.getMachineClause());
+	}
+
+	@Override
+	public void caseAGeneratedParseUnit(AGeneratedParseUnit node) {
+		node.getParseUnit().apply(this);
+		node.replaceBy(node.getParseUnit());
+	}
+
+	// The pragma /*@symbolic*/ only influences the evaluation in ProB.
+
+	@Override
+	public void outASymbolicComprehensionSetExpression(ASymbolicComprehensionSetExpression node) {
+		node.replaceBy(new AComprehensionSetExpression(new ArrayList<>(node.getIdentifiers()), node.getPredicates()));
+	}
+
+	@Override
+	public void outASymbolicEventBComprehensionSetExpression(ASymbolicEventBComprehensionSetExpression node) {
+		node.replaceBy(new AEventBComprehensionSetExpression(new ArrayList<>(node.getIdentifiers()), node.getExpression(), node.getPredicates()));
+	}
+
+	@Override
+	public void outASymbolicLambdaExpression(ASymbolicLambdaExpression node) {
+		node.replaceBy(new ALambdaExpression(new ArrayList<>(node.getIdentifiers()), node.getPredicate(), node.getExpression()));
+	}
+
+	@Override
+	public void outASymbolicQuantifiedUnionExpression(ASymbolicQuantifiedUnionExpression node) {
+		node.replaceBy(new AQuantifiedUnionExpression(new ArrayList<>(node.getIdentifiers()), node.getPredicates(), node.getExpression()));
+	}
+
+	@Override
+	public void outASymbolicCompositionExpression(ASymbolicCompositionExpression node) {
+		node.replaceBy(new ACompositionExpression(node.getLeft(), node.getRight()));
 	}
 }
