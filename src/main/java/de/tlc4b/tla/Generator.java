@@ -113,7 +113,7 @@ public class Generator extends DepthFirstAdapter {
 		for (String parameter : machineContext.getSetParameter().keySet()) {
 			Node node = machineContext.getSetParameter().get(parameter);
 			tlaModule.constants.add(node);
-			configFile.addAssignment(new SetOfModelValuesAssignment(node, 3));
+			configFile.addAssignment(new SetOfModelValuesAssignment(node, constantsEvaluator.getIntValue(node)));
 		}
 	}
 

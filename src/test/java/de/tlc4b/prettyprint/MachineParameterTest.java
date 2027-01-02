@@ -70,7 +70,7 @@ public class MachineParameterTest {
 				+ "a == 1\n"
 				+ "ASSUME Cardinality(B) = 2\n"
 				+ "====";
-		String expectedConfig = "CONSTANTS\nB = {B1,B2,B3}\n";
+		String expectedConfig = "CONSTANTS\nB = {B1,B2}\n";
 		TestUtil.compareModuleAndConfig(expectedModule, expectedConfig, machine);
 	}
 	
