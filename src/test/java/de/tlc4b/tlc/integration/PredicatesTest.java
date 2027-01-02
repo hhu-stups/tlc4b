@@ -66,6 +66,12 @@ public class PredicatesTest {
 	}
 
 	@Test
+	public void testReflexiveClosureContainsAllElementsOfTheType() throws Exception {
+		check("closure({(TRUE,TRUE)}) = id(BOOL) & iterate({(TRUE,TRUE)},0) = id(BOOL)");
+		check("closure({(1,2),(2,3)}) = {(1,1),(2,2),(3,3),(1,2),(2,3),(1,3)}"); // INTEGER is infinite
+	}
+
+	@Test
 	public void testConstantPartialFunction() throws Exception {
 		String machine = "MACHINE Test\nCONSTANTS k, j\nPROPERTIES k : 0..1 +-> BOOL & j : 0..1 & j = j\n"
 			+ "VARIABLES v\nINVARIANT v /= %s\nINITIALISATION v := card(k)\nOPERATIONS op = skip\nEND";

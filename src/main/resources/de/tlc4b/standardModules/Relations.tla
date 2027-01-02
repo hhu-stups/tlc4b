@@ -57,12 +57,13 @@ RelPrj1(S, T) == {<<<<a,b>>, a>> : a  \in S, b \in T}
 RelPrj2(S, T) == {<<<<a,b>>, b>> : a  \in S, b \in T}
  \* The second projection relation
 
-RECURSIVE RelIterate(_,_) 
-RelIterate(R, n) == CASE n < 0 -> Assert(FALSE, "")
-        [] n = 0 -> RelId(RelDomain(R) \cup RelRange(R)) 
+RECURSIVE RelIterate(_,_,_)
+RelIterate(R, n, S) == CASE n < 0 -> Assert(FALSE, "")
+        [] n = 0 -> RelId(RelDomain(R) \cup RelRange(R) \cup S)
         [] n = 1 -> R 
-        [] OTHER -> RelComposition(R,RelIterate(R, n-1)) 
+        [] OTHER -> RelComposition(R,RelIterate(R, n-1, S))
   \* The relation R iterated n times in relation to the composition operator
+  \* S is the type of the elements or the empty set, if the type is infinite
                                  
 RelClosure1(R)  == \* Warshall algorithm from Leslie Lamport's Hyperbook
     LET NR == { r[1] : r \in R} \cup { r[2] : r \in R} 
@@ -76,8 +77,8 @@ RelClosure1(R)  == \* Warshall algorithm from Leslie Lamport's Hyperbook
     IN W(NR)
  \* The transitive closure of R
 
-RelClosure(R) == RelClosure1( R \cup {<<x[1],x[1]>>: x \in R} \cup RelIterate(R, 0))
- \* The transitive and reflexive closure of R.
+RelClosure(R, S) == RelClosure1(R) \cup RelIterate(R, 0, S)
+ \* The transitive and reflexive closure of R. S is the type of the elements or the empty set, if the type is infinite
 
 RelFnc(R) ==  {<<x, RelImage(R, {x})>> :x \in RelDomain(R)}
  \* The transformation of R into a function

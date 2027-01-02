@@ -11,6 +11,7 @@ import java.util.Map;
 import de.be4.classicalb.core.parser.analysis.DepthFirstAdapter;
 import de.be4.classicalb.core.parser.node.*;
 import de.be4.classicalb.core.parser.util.Utils;
+import de.tlc4b.MP;
 import de.tlc4b.TLC4BGlobals;
 import de.tlc4b.analysis.MachineContext;
 import de.tlc4b.analysis.PrecedenceCollector;
@@ -2857,6 +2858,7 @@ public class TLAPrinter extends DepthFirstAdapter {
 		node.getLeft().apply(this);
 		moduleStringAppend(", ");
 		node.getRight().apply(this);
+		printCarrierSet(node);
 		moduleStringAppend(")");
 	}
 
@@ -2873,7 +2875,24 @@ public class TLAPrinter extends DepthFirstAdapter {
 		moduleStringAppend(StandardModules.REL_CLOSURE);
 		moduleStringAppend("(");
 		node.getExpression().apply(this);
+		printCarrierSet(node);
 		moduleStringAppend(")");
+	}
+
+	/**
+	 * iterate(r,0) and closure(r) contain the pair (x,x) for all elements x of the type and not only for the elements
+	 * of r. This is not possible for an infinite type.
+	 */
+	private void printCarrierSet(PExpression node) {
+		PairType pair = (PairType) ((SetType) typechecker.getType(node)).getSubtype();
+		moduleStringAppend(", ");
+		if (pair.getFirst().containsInfiniteType()) {
+			MP.println("Warning: closure and iterate(_,0) only contain (x,x) for elements x of the relation, because the type is infinite. "
+				+ node.getStartPos());
+			moduleStringAppend("{}");
+		} else {
+			pair.getFirst().createASTNode(typechecker).apply(this);
+		}
 	}
 
 	@Override
