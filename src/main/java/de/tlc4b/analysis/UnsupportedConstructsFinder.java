@@ -23,11 +23,16 @@ public class UnsupportedConstructsFinder extends DepthFirstAdapter {
 		add(AIncludesMachineClause.class);
 		add(AImportsMachineClause.class);
 		add(AFreetypesMachineClause.class);
+		add(AReferencesMachineClause.class);
+		add(AValuesMachineClause.class);
+		add(AExpressionsMachineClause.class);
+		add(APredicatesMachineClause.class);
 
 		add(AWhileSubstitution.class);
 		add(AVarSubstitution.class);
 		add(ACaseSubstitution.class);
 
+		add(ARefinementMachineParseUnit.class);
 		add(AImplementationMachineParseUnit.class);
 
 		add(ARealSetExpression.class);

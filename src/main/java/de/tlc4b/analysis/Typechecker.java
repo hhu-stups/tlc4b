@@ -25,6 +25,7 @@ import de.tlc4b.btypes.SetType;
 import de.tlc4b.btypes.StringType;
 import de.tlc4b.btypes.StructType;
 import de.tlc4b.btypes.UntypedType;
+import de.tlc4b.exceptions.NotSupportedException;
 import de.tlc4b.exceptions.TypeErrorException;
 import de.tlc4b.exceptions.UnificationException;
 import de.tlc4b.ltl.LTLBPredicate;
@@ -84,6 +85,15 @@ public class Typechecker extends DepthFirstAdapter implements ITypechecker {
 	public void caseAPredicateParseUnit(APredicateParseUnit node) {
 		setType(node.getPredicate(), BoolType.getInstance());
 		node.getPredicate().apply(this);
+	}
+
+	/** This method is only called for nodes without an own case or in method, i.e. nodes that are unknown to TLC4B. */
+	@Override
+	public void defaultIn(Node node) {
+		if ((node instanceof PExpression || node instanceof PPredicate)
+				&& !(node instanceof APrimedIdentifierExpression || node instanceof ATruthPredicate || node instanceof AFalsityPredicate)) {
+			throw new NotSupportedException(node.getClass().getSimpleName() + " is not supported.");
+		}
 	}
 
 	public void setType(Node node, BType t) {
