@@ -3,6 +3,7 @@ package de.tlc4b.analysis;
 import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
@@ -159,5 +160,35 @@ public class UnsupportedConstructsFinder extends DepthFirstAdapter {
 	@Override
 	public void outASymbolicCompositionExpression(ASymbolicCompositionExpression node) {
 		node.replaceBy(new ACompositionExpression(node.getLeft(), node.getRight()));
+	}
+
+	/** <code>S &lt;&lt;-&gt; T</code> is replaced by <code>{r| r : S &lt;-&gt; T &amp; dom(r) = S}</code> */
+	@Override
+	public void outATotalRelationExpression(ATotalRelationExpression node) {
+		node.replaceBy(relations(node.getLeft(), node.getRight(), true, false));
+	}
+
+	/** <code>S &lt;-&gt;&gt; T</code> is replaced by <code>{r| r : S &lt;-&gt; T &amp; ran(r) = T}</code> */
+	@Override
+	public void outASurjectionRelationExpression(ASurjectionRelationExpression node) {
+		node.replaceBy(relations(node.getLeft(), node.getRight(), false, true));
+	}
+
+	/** <code>S &lt;&lt;-&gt;&gt; T</code> is replaced by <code>{r| r : S &lt;-&gt; T &amp; dom(r) = S &amp; ran(r) = T}</code> */
+	@Override
+	public void outATotalSurjectionRelationExpression(ATotalSurjectionRelationExpression node) {
+		node.replaceBy(relations(node.getLeft(), node.getRight(), true, true));
+	}
+
+	private static PExpression relations(PExpression domain, PExpression range, boolean total, boolean surjective) {
+		AIdentifierExpression r = new AIdentifierExpression(Collections.singletonList(new TIdentifierLiteral("relation__")));
+		PPredicate predicate = new AMemberPredicate(r.clone(), new ARelationsExpression(domain.clone(), range.clone()));
+		if (total) {
+			predicate = new AConjunctPredicate(predicate, new AEqualPredicate(new ADomainExpression(r.clone()), domain.clone()));
+		}
+		if (surjective) {
+			predicate = new AConjunctPredicate(predicate, new AEqualPredicate(new ARangeExpression(r.clone()), range.clone()));
+		}
+		return new AComprehensionSetExpression(Collections.singletonList(r), predicate);
 	}
 }

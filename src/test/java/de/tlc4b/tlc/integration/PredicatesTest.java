@@ -25,6 +25,13 @@ public class PredicatesTest {
 	}
 
 	@Test
+	public void testTotalAndSurjectiveRelations() throws Exception {
+		check("card(1..2 <<-> 1..2) = 9 & {1|->1} /: 1..2 <<-> 1..2");
+		check("card(1..2 <->> 1..2) = 9 & {1|->1} /: 1..2 <->> 1..2");
+		check("card(1..2 <<->> 1..2) = 7 & {1|->1, 2|->2} : 1..2 <<->> 1..2");
+	}
+
+	@Test
 	public void testSymbolicExpressions() throws Exception {
 		check("/*@symbolic*/ {x| x : 1..3} = 1..3");
 		check("(/*@symbolic*/ %x.(x : 1..3 | x+1))(2) = 3");
