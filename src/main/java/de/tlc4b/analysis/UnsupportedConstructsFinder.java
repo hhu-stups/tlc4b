@@ -32,7 +32,6 @@ public class UnsupportedConstructsFinder extends DepthFirstAdapter {
 
 		add(AWhileSubstitution.class);
 		add(AVarSubstitution.class);
-		add(ACaseSubstitution.class);
 
 		add(ARefinementMachineParseUnit.class);
 		add(AImplementationMachineParseUnit.class);
@@ -190,5 +189,24 @@ public class UnsupportedConstructsFinder extends DepthFirstAdapter {
 			predicate = new AConjunctPredicate(predicate, new AEqualPredicate(new ARangeExpression(r.clone()), range.clone()));
 		}
 		return new AComprehensionSetExpression(Collections.singletonList(r), predicate);
+	}
+
+	/**
+	 * <code>CASE e OF EITHER a,b THEN S OR c THEN T ELSE U END END</code> is replaced by
+	 * <code>IF e : {a,b} THEN S ELSIF e : {c} THEN T ELSE U END</code>
+	 */
+	@Override
+	public void outACaseSubstitution(ACaseSubstitution node) {
+		List<PSubstitution> elsifs = new ArrayList<>();
+		for (PSubstitution e : node.getOrSubstitutions()) {
+			ACaseOrSubstitution or = (ACaseOrSubstitution) e;
+			elsifs.add(new AIfElsifSubstitution(isElementOf(node.getExpression(), or.getExpressions()), or.getSubstitution()));
+		}
+		node.replaceBy(new AIfSubstitution(isElementOf(node.getExpression(), node.getEitherExpr()),
+			node.getEitherSubst(), elsifs, node.getElse()));
+	}
+
+	private static PPredicate isElementOf(PExpression e, List<PExpression> elements) {
+		return new AMemberPredicate(e.clone(), new ASetExtensionExpression(new ArrayList<>(elements)));
 	}
 }

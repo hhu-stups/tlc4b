@@ -39,6 +39,17 @@ public class OperationsTest {
 	}
 
 	@Test
+	public void testCase() throws Exception {
+		String operation = "op(p) = PRE p : 1..4 THEN CASE p OF EITHER 1,2 THEN v := p OR 3 THEN w := p ELSE v := 9 END END END";
+		check(NoError, "v : {0,1,2,9} & w : {0,3}", operation);
+		check(InvariantViolation, "v /= 2", operation);
+		check(InvariantViolation, "v /= 9", operation);
+		check(InvariantViolation, "w /= 3", operation);
+		// without ELSE: nothing is changed if no case matches
+		check(NoError, "v : 0..1 & w = 0", "op = CASE v OF EITHER 0 THEN v := 1 OR 5 THEN w := 3 END END");
+	}
+
+	@Test
 	public void testAssert() throws Exception {
 		check(WellDefinednessError, "1 = 1", "op = ASSERT v = 0 THEN v := 1 END");
 		check(NoError, "1 = 1", "op = ASSERT v : 0..1 THEN v := 1 END");
