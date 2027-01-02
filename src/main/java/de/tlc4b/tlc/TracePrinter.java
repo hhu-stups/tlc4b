@@ -199,13 +199,14 @@ public class TracePrinter {
 		case ValueConstants.FCNRCDVALUE:
 			FcnRcdValue function = (FcnRcdValue) val;
 			FunctionType funcType = (FunctionType) type;
+			Value[] domain = function.getDomainAsValues(); // function.domain is null if the domain is an interval
 			res.append("{");
-			for (int i = 0; i < function.domain.length; i++) {
+			for (int i = 0; i < domain.length; i++) {
 				if (i > 0) {
 					res.append(", ");
 				}
 				res.append("(");
-				res.append(parseValue(function.domain[i], funcType.getDomain()));
+				res.append(parseValue(domain[i], funcType.getDomain()));
 				res.append(", ");
 				res.append(parseValue(function.values[i], funcType.getRange()));
 				res.append(")");
