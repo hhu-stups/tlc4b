@@ -19,4 +19,18 @@ public class EnumeratedSetsTest {
 		final String config = "CONSTANTS\na = a\nb = b\nc = c\nd = d\n";
 		TestUtil.compareModuleAndConfig(expected, config, machine);
 	}
+
+	@Test
+	public void testElementsInDefinition() throws Exception {
+		String machine = "MACHINE test\n"
+				+ "DEFINITIONS elements == {a,b}\n"
+				+ "SETS S = elements\n"
+				+ "PROPERTIES a /= b\n" + "END";
+		String expected = "---- MODULE test ----\n"
+				+ "CONSTANTS a, b\n"
+				+ "S == {a, b}\n"
+				+ "ASSUME a # b\n"
+				+ "====";
+		TestUtil.compare(expected, machine);
+	}
 }

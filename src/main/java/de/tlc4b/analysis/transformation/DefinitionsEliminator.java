@@ -14,9 +14,12 @@ import de.be4.classicalb.core.parser.node.ADefinitionExpression;
 import de.be4.classicalb.core.parser.node.ADefinitionPredicate;
 import de.be4.classicalb.core.parser.node.ADefinitionSubstitution;
 import de.be4.classicalb.core.parser.node.ADefinitionsMachineClause;
+import de.be4.classicalb.core.parser.node.AEnumeratedSetSet;
+import de.be4.classicalb.core.parser.node.AEnumeratedSetViaDefSet;
 import de.be4.classicalb.core.parser.node.AExpressionDefinitionDefinition;
 import de.be4.classicalb.core.parser.node.AIdentifierExpression;
 import de.be4.classicalb.core.parser.node.APredicateDefinitionDefinition;
+import de.be4.classicalb.core.parser.node.ASetExtensionExpression;
 import de.be4.classicalb.core.parser.node.ASubstitutionDefinitionDefinition;
 import de.be4.classicalb.core.parser.node.PDefinition;
 import de.be4.classicalb.core.parser.node.PExpression;
@@ -24,6 +27,7 @@ import de.be4.classicalb.core.parser.node.PMachineClause;
 import de.be4.classicalb.core.parser.node.Start;
 import de.be4.classicalb.core.parser.util.Utils;
 import de.tlc4b.analysis.StandardModules;
+import de.tlc4b.exceptions.NotSupportedException;
 
 /**
  * This class eliminates all definition calls in the MACHINE. A definition call
@@ -107,6 +111,20 @@ public class DefinitionsEliminator extends DepthFirstAdapter {
 			def.replaceBy(null);
 		}
 		node.setDefinitions(newDefinitionsList);
+	}
+
+	/** SETS S = DEF, where DEF is a definition of the form {a,b} */
+	@Override
+	public void caseAEnumeratedSetViaDefSet(AEnumeratedSetViaDefSet node) {
+		String name = Utils.getTIdentifierListAsString(node.getElementsDef());
+		PDefinition definition = definitions.getDefinition(name);
+		PExpression rhs = definition instanceof AExpressionDefinitionDefinition
+			? ((AExpressionDefinitionDefinition) definition).getRhs() : null;
+		if (!(rhs instanceof ASetExtensionExpression)) {
+			throw new NotSupportedException("The definition '" + name + "' of an enumerated set must be a set extension.");
+		}
+		List<PExpression> elements = ((ASetExtensionExpression) rhs.clone()).getExpressions();
+		node.replaceBy(new AEnumeratedSetSet(new ArrayList<>(node.getIdentifier()), new ArrayList<>(elements)));
 	}
 
 	@Override
